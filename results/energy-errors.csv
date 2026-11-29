@@ -1,0 +1,5 @@
+method,weather,abs_pct_error
+irr_expected,clear,4.443420987508887
+irr_expected,cloudy,7.919836275177145
+peer_expected,clear,2.891153280459528
+peer_expected,cloudy,3.3582485573833702

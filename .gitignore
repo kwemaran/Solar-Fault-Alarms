@@ -1,0 +1,7 @@
+/data/*
+!/data/README.md
+.ipynb_checkpoints/
+checkpoints/
+__pycache__/
+.DS_Store
+.venv/
