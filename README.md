@@ -17,13 +17,24 @@ An inverter-day is one device observed on one date. A device can raise multiple 
 
 # Solar Fault Alarms: Telling Inverter Faults from Cloudy Days
 
+**Can neighboring solar inverters distinguish clouds from equipment faults?**
+
 Solar plants raise alarms when an inverter seems to be underperforming. Simple alarms use a fixed power threshold, which can fire constantly on cloudy days. This project tests whether comparing each inverter to its neighbors at the same plant works better. Clouds affect every inverter at once, but a real fault usually affects only one.
 
 I used about a month of public data from two solar plants in India. I injected simulated faults, so I knew exactly where the real problems were, and compared a fixed-threshold alarm with a neighbor-comparison alarm on clear and cloudy days.
 
 ## Results
 
-On cloudy days in the test period, the fixed-threshold alarm produced about 133 false alarms per 100 inverter-days, while the neighbor-comparison alarm produced none. Both alarms caught all 24 simulated faults on cloudy days.
+| Alarm | Test weather | Detected / injected | Missed | False events | Inverter-days | False per 100 | Median delay |
+|---|---|---|---|---|---|---|---|
+| Static | Clear | 22 / 24 | 2 | 18 | 88 | 20.5 | 45 min |
+| Neighbor | Clear | 23 / 24 | 1 | 0 | 88 | 0 | 30 min |
+| Static | Cloudy | 24 / 24 | 0 | 880 | 660 | 133.3 | 45 min |
+| Neighbor | Cloudy | 24 / 24 | 0 | 0 | 660 | 0 | 30 min |
+
+An inverter-day is one device observed on one date. A device can raise multiple alarms in a day. Delay covers detected faults only.
+
+On cloudy test days, the fixed-threshold alarm produced about 133 false alarms per 100 inverter-days, while the neighbor-comparison alarm produced none. Both caught all 24 simulated faults. On the four clear test days, the fixed-threshold alarm produced 18 false alarms and missed 2 of 24 faults, while the neighbor alarm produced none and missed 1. The neighbor alarm also confirmed faults sooner (median 30 vs. 45 minutes), mainly because it needs three low readings instead of four.
 
 The zero needs a caveat. Before injecting faults, I removed readings where an inverter was already far below its neighbors, which is exactly what the neighbor alarm looks for. That made its job easier, so the zero applies to this experiment, not to real plants.
 
