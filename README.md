@@ -1,8 +1,12 @@
-# Can neighboring solar inverters distinguish clouds from equipment faults?
+# Solar Fault Alarms: Telling Inverter Faults from Cloudy Days
 
-On cloudy days in the test period, the fixed-threshold alarm produced about 133 false alarms per 100 inverter-days, while the neighbor-comparison alarm produced none. Both alarms caught all 24 simulated faults on cloudy days.
+**Can neighboring solar inverters distinguish clouds from equipment faults?**
 
-The zero needs a caveat. Before injecting faults, I removed readings where an inverter was already far below its neighbors, which is exactly what the neighbor alarm looks for. That made its job easier, so the zero applies to this experiment, not to real plants. When I ran the neighbor alarm on the original, unfiltered data, it flagged several hundred 15-minute intervals. Some may be real faults, but each would still need an operator to review it.
+Solar plants raise alarms when an inverter seems to be underperforming. Simple alarms use a fixed power threshold, which can fire constantly on cloudy days. This project tests whether comparing each inverter to its neighbors at the same plant works better. Clouds affect every inverter at once, but a real fault usually affects only one.
+
+I used about a month of public data from two solar plants in India. I injected simulated faults, so I knew exactly where the real problems were, and compared a fixed-threshold alarm with a neighbor-comparison alarm on clear and cloudy days.
+
+## Results
 
 ![False alarms by weather and detector](figures/false-alarms.png)
 
@@ -15,25 +19,6 @@ The zero needs a caveat. Before injecting faults, I removed readings where an in
 
 An inverter-day is one device observed on one date. A device can raise multiple alarms in a day. Delay covers detected faults only. [Full event metrics](results/test-results.csv) · [Walk through the notebook](notebooks/analysis.ipynb)
 
-# Solar Fault Alarms: Telling Inverter Faults from Cloudy Days
-
-**Can neighboring solar inverters distinguish clouds from equipment faults?**
-
-Solar plants raise alarms when an inverter seems to be underperforming. Simple alarms use a fixed power threshold, which can fire constantly on cloudy days. This project tests whether comparing each inverter to its neighbors at the same plant works better. Clouds affect every inverter at once, but a real fault usually affects only one.
-
-I used about a month of public data from two solar plants in India. I injected simulated faults, so I knew exactly where the real problems were, and compared a fixed-threshold alarm with a neighbor-comparison alarm on clear and cloudy days.
-
-## Results
-
-| Alarm | Test weather | Detected / injected | Missed | False events | Inverter-days | False per 100 | Median delay |
-|---|---|---|---|---|---|---|---|
-| Static | Clear | 22 / 24 | 2 | 18 | 88 | 20.5 | 45 min |
-| Neighbor | Clear | 23 / 24 | 1 | 0 | 88 | 0 | 30 min |
-| Static | Cloudy | 24 / 24 | 0 | 880 | 660 | 133.3 | 45 min |
-| Neighbor | Cloudy | 24 / 24 | 0 | 0 | 660 | 0 | 30 min |
-
-An inverter-day is one device observed on one date. A device can raise multiple alarms in a day. Delay covers detected faults only.
-
 On cloudy test days, the fixed-threshold alarm produced about 133 false alarms per 100 inverter-days, while the neighbor-comparison alarm produced none. Both caught all 24 simulated faults. On the four clear test days, the fixed-threshold alarm produced 18 false alarms and missed 2 of 24 faults, while the neighbor alarm produced none and missed 1. The neighbor alarm also confirmed faults sooner (median 30 vs. 45 minutes), mainly because it needs three low readings instead of four.
 
 The zero needs a caveat. Before injecting faults, I removed readings where an inverter was already far below its neighbors, which is exactly what the neighbor alarm looks for. That made its job easier, so the zero applies to this experiment, not to real plants.
@@ -43,25 +28,25 @@ On the original, unfiltered data, the fixed-threshold alarm flagged 1,591 events
 ## How the comparison works
 
 - **Data preparation.** I matched each inverter's AC power readings to its plant's weather sensor by timestamp. Plant 1 records dates day-first, so it needed different parsing. Its DC power is about 10 times its AC power (median ratio 10.22, versus 1.02 at Plant 2), which suggests a units error in the DC column, so I used AC power throughout. When a 15-minute reading is missing, any alarm in progress resets.
-- **Clear vs. cloudy days.** Using the early days only, I built a "clear-sky" curve from the highest irradiation seen at each time of day. I then labeled each day by how much sunlight it received compared with that curve and how much the sunlight jumped between readings. After dropping days with too many missing readings, this left 17 clear and 50 cloudy plant-days. ([Weather split](https://github.com/kwemaran/Solar-Fault-Alarms/blob/main/figures/day-classification.png))
+- **Clear vs. cloudy days.** Using the early days only, I built a "clear-sky" curve from the highest irradiation seen at each time of day. I then labeled each day by how much sunlight it received compared with that curve and how much the sunlight jumped between readings. After dropping days with too many missing readings, this left 17 clear and 50 cloudy plant-days. ([Weather split](figures/day-classification.png))
 - **Clean baseline.** The original data is kept unchanged. For the simulation only, I set aside readings where an inverter was unusually weak compared with others that were producing power. Both alarms run during the same daytime hours, and the neighbor alarm only runs when enough other inverters are reporting.
-- **Simulated faults.** I added full outages and partial power drops to stretches of data with no gaps. Because I kept the original readings, I know exactly how much energy each fault removed. ([Answer key](https://github.com/kwemaran/Solar-Fault-Alarms/blob/main/results/fault-answer-key.csv))
+- **Simulated faults.** I added full outages and partial power drops to stretches of data with no gaps. Because I kept the original readings, I know exactly how much energy each fault removed. ([Answer key](results/fault-answer-key.csv))
 - **Tuning.** Using early data only, I measured each inverter's peak output, its usual ratio to its neighbors, and how its power tracks sunlight. I tuned both alarms to catch at least 90% of early faults with the fewest false alarms. The fixed-threshold alarm fires when output stays below half the inverter's peak for four readings (one hour). The neighbor alarm fires when output stays below 70% of what its neighbors predict for three readings (45 minutes).
-- **Testing.** I locked those settings and tested on the later days. An alarm counts as catching a fault if the two overlap in time. An alarm starts at the reading that confirms it. If an alarm was already active when a fault began, I counted that as an immediate detection. ([Example fault](https://github.com/kwemaran/Solar-Fault-Alarms/blob/main/figures/example-fault.png))
+- **Testing.** I locked those settings and tested on the later days. An alarm counts as catching a fault if the two overlap in time. An alarm starts at the reading that confirms it. If an alarm was already active when a fault began, I counted that as an immediate detection. ([Example fault](figures/example-fault.png))
 - **Lost energy.** For each test fault, I estimated lost energy as expected power minus measured power over the fault window. I treated each AC reading as average kW over 15 minutes, so multiplying by 0.25 hours gives kWh.
 
 ## Estimating lost energy
 
 | Method for expected power | Median error, clear days | Median error, cloudy days |
-|---|---|---|
+|---|---:|---:|
 | Neighbor median × inverter's usual ratio | 2.89% | 3.36% |
 | Straight-line fit from sunlight, per inverter | 4.44% | 7.92% |
 
-Using neighbors to estimate lost energy was more accurate than using sunlight alone, especially on cloudy days, when the sunlight-based error almost doubled. Both methods were less accurate on cloudy days. This test assumes the exact start and end of each fault are known, which is rarely true in practice. ([Estimated vs. true energy](https://github.com/kwemaran/Solar-Fault-Alarms/blob/main/figures/energy.png))
+Using neighbors to estimate lost energy was more accurate than using sunlight alone, especially on cloudy days, when the sunlight-based error almost doubled. Both methods were less accurate on cloudy days. This test assumes the exact start and end of each fault are known, which is rarely true in practice. ([Estimated vs. true energy](figures/energy.png))
 
 ## Possible real faults in the original data
 
-On the original data, one example stands out. At Plant 2, inverter WcxssY2VbP4hApt triggered a neighbor alarm at 09:30 on May 22 that stayed active for the rest of the day. This and the other flags are possible faults, not confirmed ones, since I don't have maintenance records. ([Example beside plant median](https://github.com/kwemaran/Solar-Fault-Alarms/blob/main/figures/possible-fault.png) · [All original alarm intervals](https://github.com/kwemaran/Solar-Fault-Alarms/blob/main/results/original-alarms.csv))
+On the original data, one example stands out. At Plant 2, inverter WcxssY2VbP4hApt triggered a neighbor alarm at 09:30 on May 22 that stayed active for the rest of the day. This and the other flags are possible faults, not confirmed ones, since I don't have maintenance records. ([Example beside plant median](figures/possible-fault.png) · [All original alarm intervals](results/original-alarms.csv))
 
 ## Limitations
 
@@ -85,7 +70,7 @@ On the original data, one example stands out. At Plant 2, inverter WcxssY2VbP4hA
 
 ## Reproduce
 
-Download the four CSV files using the [data guide](https://github.com/kwemaran/Solar-Fault-Alarms/blob/main/data/README.md). Then, using Python 3.12, open a terminal in the project folder and run:
+Download the four CSV files using the [data guide](data/README.md). Then, using Python 3.12, open a terminal in the project folder and run:
 
 ```bash
 python3 -m venv .venv
