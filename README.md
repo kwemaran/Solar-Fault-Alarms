@@ -84,3 +84,11 @@ In the notebook, choose **Kernel → Restart Kernel and Run All Cells**. The not
 ## License
 
 The project code is released under the MIT License. The original data belongs to its publisher; download it from the source linked in the data guide.
+
+## California validation
+
+We froze the alarm settings chosen in India, calibrated equipment references on 2018 data from California's Farm Solar Array, and evaluated 2019. On screened cloudy days the neighbor rule caught 24 of 24 injected faults with zero unmatched alarms. The static rule caught 22 of 24 and raised 114.0 unmatched alarms per 100 inverter-days. Screening removes unusually low peer readings, which favors the neighbor rule.
+
+On original cloudy readings, the neighbor rule raised 16.7 events per 100 inverter-days versus 122.7 for the static rule. These counts measure operator workload. Their causes are unconfirmed. Neighbor-based energy estimates had median absolute errors of 2.07% on clear days and 1.49% on cloudy days. The direction of that weather difference reversed relative to the India experiment.
+
+[California notebook](notebooks/california_validation.ipynb) · [Comparison chart](figures/california-validation.png) · [Result tables](results/california) · [Data and reproduction instructions](data/README.md)

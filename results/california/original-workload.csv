@@ -1,0 +1,5 @@
+method,weather,events,inverter_days,events_per_100
+static,clear,2537,2592,97.87808641975309
+static,cloudy,7538,6144,122.68880208333333
+neighbor,clear,459,2592,17.708333333333332
+neighbor,cloudy,1028,6144,16.731770833333332

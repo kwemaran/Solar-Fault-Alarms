@@ -1,0 +1,5 @@
+method,weather,faults,detected,missed,overlapping_alarms,false_alarms,inverter_days,false_per_100,median_delay_min
+static,clear,24,21,3,21,2118,2476,85.54119547657513,45.0
+static,cloudy,24,22,2,24,6595,5784,114.02143845089903,30.0
+neighbor,clear,24,22,2,22,0,2476,0.0,30.0
+neighbor,cloudy,24,24,0,25,0,5784,0.0,30.0
