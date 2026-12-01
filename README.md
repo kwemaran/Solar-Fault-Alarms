@@ -117,7 +117,7 @@ Injection sites must have continuous readings passing the original peer-based he
 
 ### How to run a field review
 
-Start with the [operator review sheet](results/field-years/operator-review.csv). It samples 2025 inverter-days across the four combinations of static and neighbor alarm status, including days where neither fired. Use the [sampling key](results/field-years/review-sampling-key.csv) only after the reviewer records their assessment. Different groups have different sampling probabilities.
+Start with the [operator review sheet](results/field-years/operator-review.csv). It contains 75 real inverter-days from 2025: 25 with both alarms, 25 with static alerts alone, and 25 with neither. No eligible day had only a neighbor alarm; a day can still have alerts from the two methods at different times. Use the [sampling key](results/field-years/review-sampling-key.csv) only after the reviewer records their assessment. Different groups have different sampling probabilities.
 
 1. Give the reviewer the sampled device and day, original plant telemetry, work orders and curtailment records. Ask them to record the work-order reference and incident onset/restoration when known. Suggested dispositions are confirmed equipment issue, telemetry issue, expected operation, or unknown. Missing service records alone are insufficient to mark a day healthy.
 2. Compare the blinded dispositions with each detector. Weight reviewed days by the inverse selection probability for estimates about the monitored 2025 inverter-day population. Report unknowns explicitly. A sampled day can contain multiple incidents.
