@@ -102,3 +102,25 @@ In 705 quarter hours, ordinary meter disagreement accommodated both a real produ
 Grouping same-inverter alerts on consecutive dates turns 1,487 plant-wide neighbor alerts into 325 candidate cases for 2019. Inverter 19's 304 alerts collapse into one 165-day case. This illustrates the risk of grouping too aggressively. The case list needs operator review and work-order matching before it can measure incidents caught or time saved.
 
 [Executed meter replay](notebooks/meter_replay.ipynb) · [January figure](figures/inverter19-meter.png) · [Candidate cases](results/meter/cases.csv) · [Quarter-hour evidence](results/meter/inverter19-january.csv)
+
+## Seven-year field replay and operator review
+
+We calibrated once in 2018 and applied the same rules to 2019–2025 at California site 2107. On 36,415 cloudy inverter-days the static rule generated 45,601 events and the neighbor rule generated 3,397. The neighbor rule generated fewer events in every test year. An alert count measures the potential review queue; only operator records can establish which alerts deserved action.
+
+![Annual cloudy-day event rates at site 2107](figures/field-years.png)
+
+### Did the injection actually add a warning?
+
+We injected 336 faults across seven years, balanced by fault type and day type in each year. Every injection was replayed on unscreened telemetry with all available peers; we also scored the exact same interval on the original data. The neighbor alarm overlapped 323 injections, and all 323 windows were originally quiet for that rule. The static alarm overlapped 299 injections, but 123 of those windows already contained a static alarm. Only 176 originally quiet windows gained a static warning. Overlap alone would obscure that difference. An existing alarm can still change timing after injection.
+
+Injection sites must have continuous readings passing the original peer-based health screen. That condition favors the neighbor rule and means that even the paired test cannot establish real-world precision or recall. Repeated years cover one plant. Each incomplete inverter-day counts once toward exposure.
+
+### How to run a field review
+
+Start with the [operator review sheet](results/field-years/operator-review.csv). It samples 2025 inverter-days across the four combinations of static and neighbor alarm status, including days where neither fired. Use the [sampling key](results/field-years/review-sampling-key.csv) only after the reviewer records their assessment. Different groups have different sampling probabilities.
+
+1. Give the reviewer the sampled device and day, original plant telemetry, work orders and curtailment records. Ask them to record the work-order reference and incident onset/restoration when known. Suggested dispositions are confirmed equipment issue, telemetry issue, expected operation, or unknown. Missing service records alone are insufficient to mark a day healthy.
+2. Compare the blinded dispositions with each detector. Weight reviewed days by the inverse selection probability for estimates about the monitored 2025 inverter-day population. Report unknowns explicitly. A sampled day can contain multiple incidents.
+3. For incident-level recall and delay, separately match the site's complete dated incident register against alarm intervals, including incidents neither detector flagged. Compare operator time and recovery decisions against the site's existing workflow before claiming operational savings.
+
+[Annual results](results/field-years/annual.csv) · [Paired fault outcomes](results/field-years/paired-faults.csv) · [Energy estimates and errors](results/field-years/energy.csv) · [Coverage](results/field-years/coverage.csv) · [Code](src/field_years.py) · [Reproduce](data/README.md)

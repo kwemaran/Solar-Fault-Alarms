@@ -32,3 +32,18 @@ curl -fL https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/210
 ```
 
 Run `notebooks/meter_replay.ipynb` top to bottom after downloading all three files. It uses the tracked 2019 neighbor alarm log from the California validation.
+
+## Seven-year California replay
+
+In addition to the original electrical and irradiance files above, download the four incremental files from the same DOE release directory:
+
+```bash
+base=https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/2107_OEDI/data
+for file in 2107_electrical_data_2024 2107_electrical_data_2025 2107_irradiance_data_2024 2107_irradiance_15m_data_2025
+do
+    curl -fL "$base/$file.csv" -o "data/california/$file.csv"
+done
+python -m src.field_years
+```
+
+The incremental filenames identify releases. Their measurement dates overlap. The loader converts the newer UTC irradiance series to plant local time, discards ambiguous repeated fall-back timestamps in that series, and gives earlier releases priority at each interval and channel. A quarter-hour average requires three five-minute samples. On days in the incremental files with observations exclusively on the quarter-hour grid, the loader uses the native quarter-hour values. A sparse five-minute day can resemble a native quarter-hour day. Exposure and data completeness vary by year.
