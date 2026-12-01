@@ -92,3 +92,13 @@ We froze the alarm settings chosen in India, calibrated equipment references on 
 On original cloudy readings, the neighbor rule raised 16.7 events per 100 inverter-days versus 122.7 for the static rule. These counts measure operator workload. Their causes are unconfirmed. Neighbor-based energy estimates had median absolute errors of 2.07% on clear days and 1.49% on cloudy days. The direction of that weather difference reversed relative to the India experiment.
 
 [California notebook](notebooks/california_validation.ipynb) · [Comparison chart](figures/california-validation.png) · [Result tables](results/california) · [Data and reproduction instructions](data/README.md)
+
+## Can the plant meter explain inverter 19's alerts?
+
+In January 2019 inverter 19 generated 54 confirmed alarm intervals across 31 days. Its peer-estimated shortfall during those windows was 758.2 kWh. We checked each of the 712 quarter hours against the revenue meter, using all 24 inverter readings and a load-dependent reference learned on 2018 measurements. Keeping timestamps aligned gave the smallest median absolute meter-to-inverter difference among tested shifts (12.36 kW).
+
+In 705 quarter hours, ordinary meter disagreement accommodated both a real production shortfall and an inverter reporting error. Two intervals fit only the measured-production explanation, one fit only the reporting-error explanation, and four fit neither. The January data show recurring relative underperformance; the plant meter alone cannot establish its cause or confirm the estimated loss.
+
+Grouping same-inverter alerts on consecutive dates turns 1,487 plant-wide neighbor alerts into 325 candidate cases for 2019. Inverter 19's 304 alerts collapse into one 165-day case. This illustrates the risk of grouping too aggressively. The case list needs operator review and work-order matching before it can measure incidents caught or time saved.
+
+[Executed meter replay](notebooks/meter_replay.ipynb) · [January figure](figures/inverter19-meter.png) · [Candidate cases](results/meter/cases.csv) · [Quarter-hour evidence](results/meter/inverter19-january.csv)
