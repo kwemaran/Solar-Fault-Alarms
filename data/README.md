@@ -47,3 +47,15 @@ python -m src.field_years
 ```
 
 The incremental filenames identify releases. Their measurement dates overlap. The loader converts the newer UTC irradiance series to plant local time, discards ambiguous repeated fall-back timestamps in that series, and gives earlier releases priority at each interval and channel. A quarter-hour average requires three five-minute samples. On days in the incremental files with observations exclusively on the quarter-hour grid, the loader uses the native quarter-hour values. A sparse five-minute day can resemble a native quarter-hour day. Exposure and data completeness vary by year.
+
+## Graz twin-plant test
+
+Source: Hannes Bradl, Katharina Hofer-Schmitz, Pasquale Grippa and Gernot Hofer, [FHC Twin-Plant Photovoltaic Anomaly Detection Dataset](https://doi.org/10.5281/zenodo.18979877), CC BY 4.0. Use this pinned release; the loader checks both published file hashes.
+
+```bash
+mkdir -p data/graz
+for file in train test; do
+    curl -fL "https://zenodo.org/api/records/18979877/files/$file.csv/content" -o "data/graz/$file.csv"
+done
+python -m src.graz
+```

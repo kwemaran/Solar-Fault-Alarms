@@ -124,3 +124,13 @@ Start with the [operator review sheet](results/field-years/operator-review.csv).
 3. For incident-level recall and delay, separately match the site's complete dated incident register against alarm intervals, including incidents neither detector flagged. Compare operator time and recovery decisions against the site's existing workflow before claiming operational savings.
 
 [Annual results](results/field-years/annual.csv) · [Paired fault outcomes](results/field-years/paired-faults.csv) · [Energy estimates and errors](results/field-years/energy.csv) · [Coverage](results/field-years/coverage.csv) · [Code](src/field_years.py) · [Reproduce](data/README.md)
+
+## How small a physical loss can this alarm detect?
+
+In the California injection replay, the neighbor alarm caught all 168 full outages and 155 of 168 partial faults. All 13 misses were partial faults. This motivated a separate external check using Bradl et al.’s [FHC Twin-Plant dataset](https://doi.org/10.5281/zenodo.18979877) (CC BY 4.0). Researchers in Graz shaded actual modules and changed module tilt while a twin plant provided simultaneous reference measurements. Here the target signal is total DC watts summed across four strings, so this tests transfer across both site and measurement type.
+
+The first seven observed days supplied 175 labeled-normal daytime calibration intervals. One physical intervention remained in the later data: A5 shading on July 15. Across eight complete daytime quarter hours fully inside the intervention, the target plant delivered a median 94.0% of its calibrated expectation. Neither frozen alarm fired during this labeled interval. A persistent but modest loss can stay well above the 70% neighbor cutoff.
+
+Across the full campaign, homogeneous daytime bins labeled A4 shading had a median raw target-to-twin power ratio of 91.7%; for A5 shading it was 94.4%. These descriptive figures include calibration days. The held-out intervention count is too small to estimate field sensitivity. The archive also contains synthetic sensor anomalies, which are excluded from the physical-event labels. The code uses a quarter-hour estimate after at least 27 of 30 samples are present and timestamps confirmation when that interval finishes.
+
+[Held-out physical interval](results/graz/physical-intervals.csv) · [Whole-campaign comparison](results/graz/whole-campaign-physical-bins.csv) · [Reproduce](data/README.md)

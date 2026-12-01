@@ -1,0 +1,2 @@
+kind,start,end,minutes,full_daytime_bins,median_peer_ratio,neighbor_active,static_active
+A5 shading,2025-07-15 13:48:30,2025-07-15 20:35:00,406.5,8,0.9400217108949145,False,False
