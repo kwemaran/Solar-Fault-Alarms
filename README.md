@@ -134,3 +134,24 @@ The first seven observed days supplied 175 labeled-normal daytime calibration in
 Across the full campaign, homogeneous daytime bins labeled A4 shading had a median raw target-to-twin power ratio of 91.7%; for A5 shading it was 94.4%. These descriptive figures include calibration days. The held-out intervention count is too small to estimate field sensitivity. The archive also contains synthetic sensor anomalies, which are excluded from the physical-event labels. The code uses a quarter-hour estimate after at least 27 of 30 samples are present and timestamps confirmation when that interval finishes.
 
 [Held-out physical interval](results/graz/physical-intervals.csv) · [Whole-campaign comparison](results/graz/whole-campaign-physical-bins.csv) · [Reproduce](data/README.md)
+
+## Run a monthly operator audit on a CSV
+
+Export **one site** with columns `timestamp,inverter,ac_kw`. Use interval-start timestamps on the plant's local 15-minute grid and interval-average AC kW. Include a representative preceding month for calibration. Keep private inputs and outputs inside the ignored data directory. Example invocation (replace 110 with your site's actual capacity):
+
+```bash
+python -m src.pilot data/site.csv 2020-02-01 2020-03-01 data/audit --site-kw 110
+```
+
+The end date is exclusive. Each device needs positive observations on at least seven prior days. Normalize each inverter by its own prior median positive daytime power before taking a fleet median, so changes in the mix of small and large inverters have less influence. Six calibrated reporting devices, including the target, are required. Three consecutive low bins (under 70% of expected) trigger a warning when the third bin finishes. The audit measures shortfall over all three bins and subsequent low bins. This CSV-only variant uses a fixed 08:00–16:00 monitoring window; it does not require weather data. The earlier research thresholds inspired this variant; its field sensitivity still needs separate testing.
+
+Read `coverage.csv` first. Check units, reporting gaps and the suitability of peer groups. Read `cases.csv` for the ranked queue and use `case_id` to inspect supporting quarter hours in `evidence.csv` and alert intervals in `events.csv`. Same-device alerts on consecutive dates share one candidate case. For the leading case, compare the plant meter, maintenance history and curtailment schedule before assigning a cause. A long case can span multiple issues. A known site rating enables a simple scale check: a measured sum exceeding 125% of the rating suppresses absolute energy estimates and switches ranking to affected days. Passing this coarse check does not certify calibration.
+
+| February 2020 public replay | Scored inverter readings | Alerts | Cases | Leading investigation |
+|---|---:|---:|---:|---|
+| California 2107 | 22,200 | 59 | 15 | Inverter 17, six days, 1,117.8 kWh estimated shortfall |
+| Maui Ocean Center 2105 | 4,539 | 20 | 11 | Inverter 06, six alerts across five days; verify units and peer orientation |
+
+Maui adds a roof-mounted site with varied tilt and azimuth. Its eleven inverter files label output in kWh. Treating samples as five-minute interval energy produces a site sum far above the metadata's 110 kW DC rating. Only relative patterns are reportable until the operator confirms channel scaling and aggregation. Ten devices supplied usable February readings. The case counts are review workload; we have no matched work orders for either replay.
+
+[California audit and plot](results/pilot/california) · [Maui audit and plot](results/pilot/maui) · [Download and reproduce](data/README.md)

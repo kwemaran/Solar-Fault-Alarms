@@ -59,3 +59,20 @@ for file in train test; do
 done
 python -m src.graz
 ```
+
+## Pilot audit examples
+
+Use the original California electrical file above. Download all eleven PVDAQ site 2105 inverter exports and the site metadata under `data/hawaii/`:
+
+```bash
+mkdir -p data/hawaii
+base=https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/2105_OEDI
+for id in 01 02 03 04 05 06 07 08 09 10 11; do
+    file="2105_inv${id}_data.csv"
+    curl -fL "$base/data/$file" -o "data/hawaii/$file"
+done
+curl -fL "$base/metadata/2105_system_metadata.json" -o data/hawaii/2105_system_metadata.json
+python -m src.pilot_examples
+```
+
+The public examples use January 2020 as calibration and February 2020 for replay. Maui samples are assigned to five-minute interval ends, requiring consecutive samples and three distinct slots per quarter hour. This conversion is a hypothesis; the capacity conflict is recorded in the output. Raw source files and intermediate site exports stay under data/.
