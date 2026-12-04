@@ -1,0 +1,103 @@
+year,week,selected_original,slots_original,selected_repair,slots_repair,added_entries,removed_entries
+2022,2022-01-09,inv_19 inv_08 inv_03 inv_17 inv_20,5,inv_19 inv_24 inv_23 inv_08 inv_03,5,2,2
+2022,2022-01-16,inv_19 inv_03 inv_20 inv_17 inv_08,5,inv_19 inv_24 inv_23 inv_10 inv_03,5,3,3
+2022,2022-01-23,inv_19 inv_07 inv_09 inv_03 inv_08,5,inv_19 inv_07 inv_23 inv_24 inv_09,5,2,2
+2022,2022-01-30,inv_19 inv_22 inv_14 inv_17 inv_03,5,inv_19 inv_22 inv_23 inv_24 inv_14,5,2,2
+2022,2022-02-06,inv_19 inv_08 inv_09 inv_17,4,inv_19 inv_08 inv_23 inv_09 inv_17,5,1,0
+2022,2022-02-13,inv_19 inv_08 inv_16 inv_17,4,inv_19 inv_05 inv_24 inv_08 inv_16,5,2,1
+2022,2022-02-20,inv_19 inv_07 inv_15,3,inv_19 inv_07 inv_15 inv_23,4,1,0
+2022,2022-02-27,,0,,0,0,0
+2022,2022-03-06,,0,,0,0,0
+2022,2022-03-13,inv_19 inv_07 inv_06 inv_03,4,inv_19 inv_07 inv_06 inv_03 inv_23,5,1,0
+2022,2022-03-20,inv_19 inv_07 inv_08 inv_15 inv_17,5,inv_19 inv_07 inv_08 inv_15 inv_17,5,0,0
+2022,2022-03-27,inv_02 inv_19 inv_22 inv_18 inv_03,5,inv_02 inv_19 inv_22 inv_18 inv_03,5,0,0
+2022,2022-04-03,inv_02 inv_14 inv_07 inv_19 inv_06,5,inv_02 inv_14 inv_07 inv_19 inv_06,5,0,0
+2022,2022-04-10,inv_14 inv_10 inv_04 inv_07 inv_19,5,inv_14 inv_10 inv_04 inv_07 inv_19,5,0,0
+2022,2022-04-17,inv_07 inv_19 inv_04 inv_14 inv_01,5,inv_07 inv_19 inv_04 inv_14 inv_01,5,0,0
+2022,2022-04-24,inv_07 inv_19 inv_04 inv_06 inv_01,5,inv_07 inv_19 inv_04 inv_06 inv_01,5,0,0
+2022,2022-05-01,inv_07 inv_19 inv_06 inv_04 inv_10,5,inv_07 inv_19 inv_06 inv_04 inv_10,5,0,0
+2022,2022-05-08,inv_07 inv_19 inv_06 inv_04 inv_22,5,inv_07 inv_19 inv_06 inv_04 inv_22,5,0,0
+2022,2022-05-15,inv_04 inv_02 inv_01 inv_09 inv_12,5,inv_04 inv_02 inv_01 inv_09 inv_12,5,0,0
+2022,2022-05-22,inv_02 inv_04 inv_01 inv_09 inv_08,5,inv_02 inv_04 inv_01 inv_09 inv_08,5,0,0
+2022,2022-05-29,inv_04 inv_01 inv_02 inv_19 inv_09,5,inv_04 inv_01 inv_02 inv_19 inv_09,5,0,0
+2022,2022-06-05,inv_04 inv_08 inv_09 inv_01 inv_02,5,inv_04 inv_08 inv_09 inv_01 inv_02,5,0,0
+2022,2022-06-12,inv_08 inv_04 inv_19 inv_07 inv_01,5,inv_08 inv_04 inv_19 inv_07 inv_01,5,0,0
+2022,2022-06-19,inv_24 inv_04 inv_19 inv_22 inv_10,5,inv_24 inv_04 inv_19 inv_22 inv_10,5,0,0
+2022,2022-06-26,inv_24 inv_04 inv_01 inv_07 inv_02,5,inv_24 inv_04 inv_01 inv_07 inv_02,5,0,0
+2022,2022-07-03,inv_24 inv_04 inv_07 inv_06 inv_01,5,inv_24 inv_04 inv_07 inv_06 inv_01,5,0,0
+2022,2022-07-10,inv_04 inv_07 inv_01 inv_02 inv_06,5,inv_04 inv_07 inv_01 inv_02 inv_06,5,0,0
+2022,2022-07-17,inv_04 inv_12 inv_01 inv_02 inv_07,5,inv_04 inv_12 inv_01 inv_02 inv_07,5,0,0
+2022,2022-07-24,inv_04 inv_01 inv_02 inv_12 inv_07,5,inv_04 inv_01 inv_02 inv_12 inv_07,5,0,0
+2022,2022-07-31,inv_04 inv_01 inv_02 inv_06 inv_09,5,inv_04 inv_01 inv_02 inv_06 inv_09,5,0,0
+2022,2022-08-07,inv_04 inv_01 inv_02 inv_07 inv_09,5,inv_04 inv_01 inv_02 inv_07 inv_09,5,0,0
+2022,2022-08-14,inv_04 inv_01 inv_02 inv_07 inv_08,5,inv_04 inv_01 inv_02 inv_07 inv_08,5,0,0
+2022,2022-08-21,inv_04 inv_01 inv_02 inv_07 inv_06,5,inv_04 inv_01 inv_02 inv_07 inv_06,5,0,0
+2022,2022-08-28,inv_24 inv_04 inv_01 inv_02 inv_07,5,inv_24 inv_04 inv_01 inv_02 inv_07,5,0,0
+2022,2022-09-04,inv_24 inv_04 inv_01 inv_02 inv_07,5,inv_24 inv_04 inv_01 inv_02 inv_07,5,0,0
+2022,2022-09-11,inv_24 inv_04 inv_01 inv_02 inv_07,5,inv_24 inv_04 inv_01 inv_02 inv_07,5,0,0
+2022,2022-09-18,inv_24 inv_13 inv_08 inv_03 inv_15,5,inv_24 inv_13 inv_08 inv_03 inv_10,5,1,1
+2022,2022-09-25,inv_17 inv_08,2,inv_17 inv_05 inv_08 inv_23,4,2,0
+2022,2022-10-02,inv_04 inv_17 inv_01 inv_02 inv_09,5,inv_04 inv_17 inv_01 inv_02 inv_09,5,0,0
+2022,2022-10-09,inv_04 inv_01 inv_02 inv_09 inv_11,5,inv_04 inv_01 inv_02 inv_09 inv_11,5,0,0
+2022,2022-10-16,inv_04 inv_02 inv_09 inv_01 inv_08,5,inv_04 inv_02 inv_09 inv_01 inv_08,5,0,0
+2022,2022-10-23,inv_04 inv_01 inv_02 inv_09 inv_08,5,inv_04 inv_01 inv_02 inv_09 inv_08,5,0,0
+2022,2022-10-30,inv_14 inv_04 inv_01 inv_02 inv_11,5,inv_14 inv_04 inv_01 inv_02 inv_11,5,0,0
+2022,2022-11-06,inv_14 inv_04 inv_01 inv_02 inv_07,5,inv_14 inv_04 inv_01 inv_02 inv_07,5,0,0
+2022,2022-11-13,inv_17 inv_20 inv_09,3,inv_23 inv_17 inv_10 inv_24 inv_20,5,3,1
+2022,2022-11-20,inv_15 inv_20,2,inv_15 inv_23 inv_24 inv_20,4,2,0
+2022,2022-11-27,inv_15,1,inv_15 inv_24 inv_23,3,2,0
+2022,2022-12-04,inv_03 inv_22 inv_19 inv_15 inv_08,5,inv_03 inv_22 inv_19 inv_15 inv_08,5,0,0
+2022,2022-12-11,inv_14 inv_15 inv_03 inv_20 inv_22,5,inv_24 inv_23 inv_14 inv_15 inv_03,5,2,2
+2022,2022-12-18,inv_09 inv_17 inv_16,3,inv_24 inv_23 inv_09 inv_10 inv_17,5,3,1
+2022,2022-12-25,inv_15 inv_20 inv_03,3,inv_23 inv_10 inv_24 inv_15 inv_20,5,3,1
+2025,2025-01-12,inv_11 inv_03 inv_09 inv_17 inv_15,5,inv_11 inv_23 inv_24 inv_03 inv_09,5,2,2
+2025,2025-01-19,inv_11 inv_03 inv_08,3,inv_11 inv_23 inv_24 inv_05 inv_03,5,3,1
+2025,2025-01-26,inv_11 inv_04 inv_20,3,inv_11 inv_04 inv_23 inv_24 inv_10,5,3,1
+2025,2025-02-02,inv_04 inv_11 inv_17 inv_03 inv_14,5,inv_04 inv_11 inv_05 inv_23 inv_17,5,2,2
+2025,2025-02-09,inv_17 inv_03 inv_22 inv_11 inv_20,5,inv_17 inv_03 inv_05 inv_22 inv_11,5,1,1
+2025,2025-02-16,inv_08 inv_16 inv_03,3,inv_08 inv_10 inv_24 inv_16 inv_03,5,2,0
+2025,2025-02-23,inv_14 inv_20 inv_15 inv_17,4,inv_10 inv_14 inv_20 inv_15 inv_17,5,1,0
+2025,2025-03-02,inv_08,1,inv_08,1,0,0
+2025,2025-03-09,inv_17 inv_20 inv_09,3,inv_17 inv_20 inv_09 inv_23 inv_10,5,2,0
+2025,2025-03-16,inv_17 inv_15 inv_14 inv_03,4,inv_24 inv_17 inv_15 inv_14 inv_03,5,1,0
+2025,2025-03-23,inv_03 inv_15 inv_16,3,inv_03 inv_15 inv_23 inv_16,4,1,0
+2025,2025-03-30,inv_08 inv_16 inv_17 inv_03 inv_09,5,inv_23 inv_08 inv_16 inv_17 inv_03,5,1,1
+2025,2025-04-06,inv_17 inv_08 inv_11 inv_15,4,inv_17 inv_08 inv_23 inv_11 inv_15,5,1,0
+2025,2025-04-13,inv_03 inv_08,2,inv_03 inv_08 inv_10,3,1,0
+2025,2025-04-20,inv_03 inv_08 inv_15 inv_17 inv_16,5,inv_03 inv_08 inv_23 inv_24 inv_15,5,2,2
+2025,2025-04-27,inv_08 inv_20 inv_17,3,inv_08 inv_20 inv_17,3,0,0
+2025,2025-05-04,inv_17 inv_08 inv_14,3,inv_17 inv_08 inv_23 inv_10 inv_24,5,3,1
+2025,2025-05-11,inv_19 inv_10 inv_08 inv_16 inv_11,5,inv_19 inv_10 inv_05 inv_08 inv_16,5,1,1
+2025,2025-05-18,inv_10 inv_24 inv_19 inv_03 inv_09,5,inv_10 inv_24 inv_19 inv_03 inv_23,5,1,1
+2025,2025-05-25,inv_24 inv_10 inv_19 inv_03 inv_09,5,inv_24 inv_10 inv_19 inv_03 inv_09,5,0,0
+2025,2025-06-01,inv_24 inv_10 inv_17,3,inv_24 inv_10 inv_17,3,0,0
+2025,2025-06-08,inv_24 inv_10 inv_17 inv_14 inv_11,5,inv_24 inv_10 inv_17 inv_14 inv_11,5,0,0
+2025,2025-06-15,inv_24 inv_10 inv_08 inv_09 inv_15,5,inv_24 inv_10 inv_08 inv_05 inv_09,5,1,1
+2025,2025-06-22,inv_08 inv_24 inv_10 inv_03 inv_20,5,inv_08 inv_24 inv_10 inv_03 inv_05,5,1,1
+2025,2025-06-29,inv_08 inv_24 inv_10 inv_17 inv_20,5,inv_08 inv_24 inv_10 inv_17 inv_05,5,1,1
+2025,2025-07-06,inv_08 inv_24 inv_10 inv_03 inv_15,5,inv_08 inv_24 inv_10 inv_03 inv_15,5,0,0
+2025,2025-07-13,inv_08 inv_24 inv_10 inv_03 inv_17,5,inv_08 inv_24 inv_10 inv_03 inv_17,5,0,0
+2025,2025-07-20,inv_08 inv_24 inv_10 inv_03 inv_20,5,inv_08 inv_24 inv_10 inv_03 inv_20,5,0,0
+2025,2025-07-27,inv_24 inv_08 inv_10 inv_03 inv_17,5,inv_24 inv_08 inv_10 inv_03 inv_17,5,0,0
+2025,2025-08-03,inv_08 inv_24 inv_10 inv_03 inv_11,5,inv_08 inv_24 inv_10 inv_03 inv_11,5,0,0
+2025,2025-08-10,inv_24 inv_10 inv_08 inv_03 inv_09,5,inv_24 inv_10 inv_08 inv_03 inv_09,5,0,0
+2025,2025-08-17,inv_03 inv_24 inv_10 inv_08 inv_11,5,inv_03 inv_24 inv_10 inv_08 inv_11,5,0,0
+2025,2025-08-24,inv_21 inv_24 inv_10 inv_03 inv_08,5,inv_21 inv_24 inv_10 inv_03 inv_08,5,0,0
+2025,2025-08-31,inv_21 inv_08 inv_09 inv_20,4,inv_21 inv_05 inv_08 inv_09 inv_10,5,2,1
+2025,2025-09-07,inv_21 inv_11 inv_08 inv_09 inv_20,5,inv_21 inv_11 inv_08 inv_09 inv_24,5,1,1
+2025,2025-09-14,inv_21 inv_17 inv_11 inv_20 inv_09,5,inv_21 inv_17 inv_10 inv_11 inv_20,5,1,1
+2025,2025-09-21,inv_21 inv_11 inv_20 inv_08 inv_17,5,inv_21 inv_05 inv_11 inv_20 inv_08,5,1,1
+2025,2025-09-28,inv_21 inv_11 inv_17 inv_03,4,inv_21 inv_11 inv_17 inv_03,4,0,0
+2025,2025-10-05,inv_02 inv_15 inv_03 inv_20 inv_09,5,inv_02 inv_15 inv_03 inv_20 inv_09,5,0,0
+2025,2025-10-12,inv_02 inv_15 inv_17 inv_20 inv_11,5,inv_02 inv_15 inv_05 inv_17 inv_20,5,1,1
+2025,2025-10-19,inv_02 inv_15 inv_08 inv_17 inv_09,5,inv_02 inv_15 inv_08 inv_17 inv_09,5,0,0
+2025,2025-10-26,inv_02 inv_15 inv_08 inv_17 inv_09,5,inv_02 inv_15 inv_05 inv_08 inv_17,5,1,1
+2025,2025-11-02,inv_15 inv_02 inv_14,3,inv_15 inv_02 inv_14 inv_23 inv_05,5,2,0
+2025,2025-11-09,inv_15 inv_02 inv_08 inv_17,4,inv_15 inv_02 inv_23 inv_08 inv_17,5,1,0
+2025,2025-11-16,inv_21 inv_02 inv_15 inv_17 inv_03,5,inv_21 inv_02 inv_15 inv_17 inv_23,5,1,1
+2025,2025-11-23,inv_21 inv_02 inv_15 inv_03 inv_17,5,inv_21 inv_02 inv_15 inv_23 inv_24,5,2,2
+2025,2025-11-30,inv_21 inv_02 inv_15 inv_17 inv_20,5,inv_21 inv_02 inv_15 inv_23 inv_17,5,1,1
+2025,2025-12-07,inv_21 inv_02 inv_15 inv_17 inv_11,5,inv_21 inv_02 inv_15 inv_23 inv_17,5,1,1
+2025,2025-12-14,inv_21 inv_02 inv_15 inv_17 inv_11,5,inv_21 inv_02 inv_15 inv_17 inv_23,5,1,1
+2025,2025-12-21,inv_21 inv_02 inv_22 inv_15 inv_14,5,inv_21 inv_02 inv_22 inv_15 inv_14,5,0,0
+2025,2025-12-28,inv_21 inv_02 inv_15 inv_17 inv_16,5,inv_21 inv_02 inv_15 inv_17 inv_23,5,1,1

@@ -56,7 +56,21 @@ def queue(ratio, alarm):
     return scores.dropna().sort_values(ascending=False,kind="stable").head(5).index.tolist()
 
 
-def experiment(site, power, train_year, year, *, save_rankings=False):
+def calibration_limits(calibration):
+    """Audit disabled mild-loss thresholds and propose repairs from positive reference runs."""
+    windows = calibration.rolling(8).mean()
+    positive = calibration.where(calibration.gt(0)).rolling(8).mean()
+    audit = pd.DataFrame({
+        "original_limit": windows.quantile(.05).clip(upper=.96),
+        "positive_windows": positive.count(),
+        "positive_days": positive.groupby(positive.index.normalize()).count().gt(0).sum(),
+    })
+    eligible = audit.original_limit.eq(0) & audit.positive_windows.ge(100) & audit.positive_days.ge(20)
+    audit["candidate_limit"] = audit.original_limit.where(~eligible, positive.quantile(.05).clip(upper=.96))
+    return audit
+
+
+def experiment(site, power, train_year, year, *, save_rankings=False, repair_zero=False):
     rng = np.random.default_rng(20261204)
     power = power.where(power >= 0)
     daytime = power.between_time("08:00","15:45")
@@ -64,7 +78,8 @@ def experiment(site, power, train_year, year, *, save_rankings=False):
     calibration = ratios(daytime.loc[str(train_year)],models)
     calibration = calibration[calibration.index.month >= 7].asfreq("15min")
     # A 4% minimum deficit, or a more extreme threshold for noisier devices.
-    limit = calibration.rolling(8).mean().quantile(.05).clip(upper=.96)
+    diagnostic = calibration_limits(calibration)
+    limit = diagnostic["candidate_limit" if repair_zero else "original_limit"]
     models = {d:p for d,p in models.items() if pd.notna(limit[d])}
     limit = limit[list(models)]
     records, workloads, peer_rows = [], [], []

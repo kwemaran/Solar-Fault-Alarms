@@ -15,8 +15,9 @@ def shortlist(severe, combined, reserved):
     return (protected + [d for d in combined if d not in protected])[:5]
 
 
-def evaluate(power, year):
-    records, workloads, _ = experiment("California", power, 2018, year, save_rankings=True)
+def evaluate(power, year, *, repair_zero=False):
+    records, workloads, _ = experiment("California", power, 2018, year, save_rankings=True,
+                                       repair_zero=repair_zero)
     raw = pd.DataFrame(workloads).pivot(index="week", columns="method", values="devices")
     original = {}
     weeks, trials = [], []

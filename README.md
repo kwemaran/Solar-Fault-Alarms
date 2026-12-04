@@ -178,3 +178,16 @@ We tested zero through five protected severe places in a five-device queue. Unus
 Frozen before the 2025 policy replay, the five-place rule retained all 97 incremental hits in 459 synthetic scenarios and all 89 original severe entries. The unrestricted queue would have displaced one severe entry that year. Both policies filled 224 places across the test weeks. The cost of severe-first prioritization differed by year, and the severity labels still need operator adjudication.
 
 [Experiment and reproduction](docs/reserved-slots.md) · [All six policies](results/reserved-slots/policy-summary.csv)
+
+## Can calibration recover disabled mild-loss warnings?
+
+Six of 24 California mild-loss cutoffs were exactly zero. Each device had enough uninterrupted positive calibration data to estimate a replacement. We replayed the severe-first weekly queue with only these six cutoffs changed; reported zeros remained eligible during evaluation.
+
+| Replay | Injection scenarios | Original → repaired incremental hits | Gains / losses on paired scenarios | Original → repaired weekly places filled across the year |
+|---|---:|---:|---:|---:|
+| 2022 | 438 | 48 → 44 | 5 / 9 | 224 → 240 |
+| 2025 | 459 | 97 → 123 | 34 / 8 | 224 → 243 |
+
+The repaired devices accounted for 25 incremental hits in 2025, up from zero on those devices. In 2022 they gained one net hit, while the other devices lost five net hits under the shared review budget. Repairing a disabled threshold can change which devices receive attention. The device diagnostic is useful now; the repair remains experimental pending independent calibration labels and operator review.
+
+[Protocol](docs/calibration-repair.md) · [Device diagnostics](results/calibration-repair/device-calibration.csv) · [Paired results](results/calibration-repair/summary.csv)
