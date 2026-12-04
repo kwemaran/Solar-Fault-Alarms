@@ -56,7 +56,7 @@ def queue(ratio, alarm):
     return scores.dropna().sort_values(ascending=False,kind="stable").head(5).index.tolist()
 
 
-def experiment(site, power, train_year, year):
+def experiment(site, power, train_year, year, *, save_rankings=False):
     rng = np.random.default_rng(20261204)
     power = power.where(power >= 0)
     daytime = power.between_time("08:00","15:45")
@@ -116,6 +116,8 @@ def experiment(site, power, train_year, year):
                         incremental_hit=bool(hit and device not in queues[method] and len(base_times)==0),
                         displaced=" ".join(sorted(set(queues[method])-set(q))),
                         warning_delay_min=(times[0]+pd.Timedelta(minutes=15)-t0).total_seconds()/60 if len(times) else np.nan))
+                    if save_rankings:
+                        records[-1]["ranked_after"] = " ".join(q)
     return records, workloads, peer_rows
 
 

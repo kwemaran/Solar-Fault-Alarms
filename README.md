@@ -170,3 +170,11 @@ Across 51 complete California weeks, the combined rule displaced 19 device-week 
 The lower-tail cutoff was zero for six of 24 calibrated California devices and one of three calibrated Maui devices, making mild-loss warnings impossible for those devices. Historical outages or zero telemetry can contaminate the calibration period. Maui had only one feasible three-day window at the three severities. Treat the rule as experimental. Validate displaced cases against service records before deploying it. A next comparison is to reserve queue places for severe cases and independently screen calibration history for known outages.
 
 [Protocol and definitions](docs/persistent-loss.md) · [Results by severity](results/persistent/summary.csv) · [Paired trial evidence](results/persistent/paired-trials.csv) · [Original weekly queues](results/persistent/original-queues.csv) · [Operator walkthrough draft](docs/operator-walkthrough.md)
+
+## Should severe alerts get first access to the weekly queue?
+
+We tested zero through five protected severe places in a five-device queue. Unused places always return to the combined ranking. In 2022, protecting five was the only policy meeting our illustrative limit of 5% displacement of original severe cases. It restored all 19 displaced severe device-week entries and retained 48 of the 59 incremental injected-loss hits. Protecting two restored only one of the 19.
+
+Frozen before the 2025 policy replay, the five-place rule retained all 97 incremental hits in 459 synthetic scenarios and all 89 original severe entries. The unrestricted queue would have displaced one severe entry that year. Both policies filled 224 places across the test weeks. The cost of severe-first prioritization differed by year, and the severity labels still need operator adjudication.
+
+[Experiment and reproduction](docs/reserved-slots.md) · [All six policies](results/reserved-slots/policy-summary.csv)
