@@ -191,3 +191,13 @@ Six of 24 California mild-loss cutoffs were exactly zero. Each device had enough
 The repaired devices accounted for 25 incremental hits in 2025, up from zero on those devices. In 2022 they gained one net hit, while the other devices lost five net hits under the shared review budget. Repairing a disabled threshold can change which devices receive attention. The device diagnostic is useful now; the repair remains experimental pending independent calibration labels and operator review.
 
 [Protocol](docs/calibration-repair.md) · [Device diagnostics](results/calibration-repair/device-calibration.csv) · [Paired results](results/calibration-repair/summary.csv)
+
+## Operator review of the calibration change
+
+The original and repaired severe-first queues selected 528 distinct California inverter-weeks across the two replay years. They agreed on 403 entries. Only the **125 entries selected by exactly one policy** affect the change in actionable cases delivered. Inverter 23 alone accounted for 33 of the 80 additions. Repeated selections can represent the same underlying issue, so the unit here is a device-week.
+
+[Changed-only review sheet (125 rows)](results/queue-review/changed-only.csv) · [Full blinded sheet (528 rows)](results/queue-review/operator-sheet.csv) · [Policy key for the analyst](results/queue-review/key.csv)
+
+Give the reviewer a private copy of either sheet, without the key. For each row, review the Monday–Sunday week ending on the supplied date, using California site 2107 records. Mark **actionable** if the evidence justified an investigation or corrective action that week, **no_action** if the evidence supports closing it, or **unknown** when records are insufficient. Record the supporting work order or evidence privately. Keep repeated weeks linked to the same ticket where applicable. The compact sheet omits shared entries, including rank changes; use the full sheet to investigate overall queue quality.
+
+Regenerate with `python -m src.queue_review`. Score a completed private copy with `python -m src.queue_review --score data/private-review.csv`. The scorer prints bounds on the change in actionable entries: confirmed actionable additions minus confirmed actionable removals, allowing unresolved additions or removals to go either way. Shared selections cancel. With no operator labels, the possible net change ranges from −16 to +32 in 2022 and −29 to +48 in 2025. These are logical bounds, not confidence intervals or estimates of repair savings. Incidents missed by both policies require a separate complete incident register.
