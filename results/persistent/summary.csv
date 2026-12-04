@@ -1,0 +1,13 @@
+site,method,loss_pct,trials,incremental_hits,active_warnings
+California,combined,5,146,14,59
+California,combined,10,146,21,63
+California,combined,15,146,24,66
+California,severe,5,146,0,4
+California,severe,10,146,1,5
+California,severe,15,146,1,5
+Maui,combined,5,57,0,0
+Maui,combined,10,57,1,1
+Maui,combined,15,57,2,2
+Maui,severe,5,57,0,0
+Maui,severe,10,57,0,0
+Maui,severe,15,57,0,0

@@ -76,3 +76,7 @@ python -m src.pilot_examples
 ```
 
 The public examples use January 2020 as calibration and February 2020 for replay. Maui samples are assigned to five-minute interval ends, requiring consecutive samples and three distinct slots per quarter hour. This conversion is a hypothesis; the capacity conflict is recorded in the output. Raw source files and intermediate site exports stay under data/.
+
+## Persistent-loss replay
+
+After downloading the California electrical file and all eleven Maui inverter files as described above, run `python -m src.persistent` from the repository root. Outputs go to `results/persistent/`. The experiment uses dimensionless ratios throughout so it can include Maui without converting unresolved channel scales into claimed energy losses.

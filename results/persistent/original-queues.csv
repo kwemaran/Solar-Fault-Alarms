@@ -1,0 +1,205 @@
+site,week,method,cases,devices
+California,2022-01-09,severe,1,inv_19
+California,2022-01-09,combined,5,inv_19 inv_08 inv_03 inv_17 inv_20
+California,2022-01-16,severe,1,inv_19
+California,2022-01-16,combined,5,inv_19 inv_03 inv_20 inv_17 inv_08
+California,2022-01-23,severe,2,inv_19 inv_07
+California,2022-01-23,combined,5,inv_19 inv_07 inv_09 inv_03 inv_08
+California,2022-01-30,severe,2,inv_19 inv_22
+California,2022-01-30,combined,5,inv_19 inv_14 inv_17 inv_22 inv_03
+California,2022-02-06,severe,1,inv_19
+California,2022-02-06,combined,4,inv_19 inv_08 inv_09 inv_17
+California,2022-02-13,severe,1,inv_19
+California,2022-02-13,combined,4,inv_19 inv_08 inv_16 inv_17
+California,2022-02-20,severe,2,inv_19 inv_07
+California,2022-02-20,combined,3,inv_19 inv_07 inv_15
+California,2022-02-27,severe,0,
+California,2022-02-27,combined,0,
+California,2022-03-06,severe,0,
+California,2022-03-06,combined,0,
+California,2022-03-13,severe,3,inv_19 inv_07 inv_06
+California,2022-03-13,combined,4,inv_19 inv_07 inv_03 inv_06
+California,2022-03-20,severe,2,inv_19 inv_07
+California,2022-03-20,combined,5,inv_19 inv_08 inv_15 inv_07 inv_17
+California,2022-03-27,severe,5,inv_02 inv_19 inv_22 inv_18 inv_03
+California,2022-03-27,combined,5,inv_02 inv_19 inv_22 inv_03 inv_18
+California,2022-04-03,severe,5,inv_02 inv_14 inv_07 inv_19 inv_06
+California,2022-04-03,combined,5,inv_02 inv_14 inv_07 inv_19 inv_06
+California,2022-04-10,severe,5,inv_14 inv_10 inv_04 inv_07 inv_19
+California,2022-04-10,combined,5,inv_14 inv_10 inv_04 inv_07 inv_19
+California,2022-04-17,severe,5,inv_07 inv_19 inv_04 inv_14 inv_01
+California,2022-04-17,combined,5,inv_07 inv_19 inv_04 inv_14 inv_01
+California,2022-04-24,severe,5,inv_07 inv_19 inv_04 inv_06 inv_01
+California,2022-04-24,combined,5,inv_07 inv_19 inv_04 inv_06 inv_01
+California,2022-05-01,severe,5,inv_07 inv_19 inv_06 inv_04 inv_10
+California,2022-05-01,combined,5,inv_07 inv_19 inv_06 inv_22 inv_04
+California,2022-05-08,severe,5,inv_07 inv_19 inv_06 inv_04 inv_22
+California,2022-05-08,combined,5,inv_07 inv_19 inv_06 inv_04 inv_22
+California,2022-05-15,severe,5,inv_04 inv_02 inv_01 inv_09 inv_12
+California,2022-05-15,combined,5,inv_04 inv_02 inv_01 inv_09 inv_11
+California,2022-05-22,severe,4,inv_02 inv_04 inv_01 inv_09
+California,2022-05-22,combined,5,inv_02 inv_04 inv_01 inv_08 inv_09
+California,2022-05-29,severe,5,inv_04 inv_01 inv_02 inv_19 inv_09
+California,2022-05-29,combined,5,inv_04 inv_09 inv_01 inv_11 inv_02
+California,2022-06-05,severe,5,inv_04 inv_08 inv_09 inv_01 inv_02
+California,2022-06-05,combined,5,inv_04 inv_08 inv_09 inv_20 inv_11
+California,2022-06-12,severe,5,inv_08 inv_04 inv_19 inv_07 inv_01
+California,2022-06-12,combined,5,inv_08 inv_04 inv_20 inv_19 inv_07
+California,2022-06-19,severe,5,inv_24 inv_04 inv_19 inv_22 inv_10
+California,2022-06-19,combined,5,inv_24 inv_04 inv_19 inv_22 inv_10
+California,2022-06-26,severe,5,inv_24 inv_04 inv_01 inv_07 inv_02
+California,2022-06-26,combined,5,inv_24 inv_04 inv_01 inv_20 inv_07
+California,2022-07-03,severe,5,inv_24 inv_04 inv_07 inv_06 inv_01
+California,2022-07-03,combined,5,inv_24 inv_04 inv_07 inv_20 inv_06
+California,2022-07-10,severe,5,inv_04 inv_07 inv_01 inv_02 inv_06
+California,2022-07-10,combined,5,inv_04 inv_07 inv_20 inv_01 inv_02
+California,2022-07-17,severe,5,inv_04 inv_12 inv_01 inv_02 inv_07
+California,2022-07-17,combined,5,inv_04 inv_12 inv_01 inv_07 inv_02
+California,2022-07-24,severe,5,inv_04 inv_01 inv_02 inv_12 inv_07
+California,2022-07-24,combined,5,inv_04 inv_01 inv_02 inv_09 inv_08
+California,2022-07-31,severe,5,inv_04 inv_01 inv_02 inv_06 inv_09
+California,2022-07-31,combined,5,inv_04 inv_01 inv_02 inv_08 inv_09
+California,2022-08-07,severe,5,inv_04 inv_01 inv_02 inv_07 inv_09
+California,2022-08-07,combined,5,inv_04 inv_01 inv_02 inv_07 inv_09
+California,2022-08-14,severe,4,inv_04 inv_01 inv_02 inv_07
+California,2022-08-14,combined,5,inv_04 inv_01 inv_02 inv_07 inv_08
+California,2022-08-21,severe,5,inv_04 inv_01 inv_02 inv_07 inv_06
+California,2022-08-21,combined,5,inv_04 inv_01 inv_02 inv_07 inv_20
+California,2022-08-28,severe,5,inv_24 inv_04 inv_01 inv_02 inv_07
+California,2022-08-28,combined,5,inv_24 inv_04 inv_01 inv_02 inv_07
+California,2022-09-04,severe,5,inv_24 inv_04 inv_01 inv_02 inv_07
+California,2022-09-04,combined,5,inv_24 inv_04 inv_01 inv_02 inv_07
+California,2022-09-11,severe,5,inv_24 inv_04 inv_01 inv_02 inv_07
+California,2022-09-11,combined,5,inv_24 inv_04 inv_13 inv_01 inv_02
+California,2022-09-18,severe,1,inv_24
+California,2022-09-18,combined,5,inv_24 inv_13 inv_08 inv_03 inv_15
+California,2022-09-25,severe,1,inv_17
+California,2022-09-25,combined,2,inv_17 inv_08
+California,2022-10-02,severe,4,inv_04 inv_17 inv_01 inv_02
+California,2022-10-02,combined,5,inv_17 inv_04 inv_01 inv_02 inv_09
+California,2022-10-09,severe,5,inv_04 inv_01 inv_02 inv_09 inv_11
+California,2022-10-09,combined,5,inv_04 inv_09 inv_01 inv_11 inv_02
+California,2022-10-16,severe,5,inv_04 inv_02 inv_09 inv_01 inv_08
+California,2022-10-16,combined,5,inv_04 inv_09 inv_14 inv_08 inv_02
+California,2022-10-23,severe,5,inv_04 inv_01 inv_02 inv_09 inv_08
+California,2022-10-23,combined,5,inv_04 inv_09 inv_01 inv_02 inv_08
+California,2022-10-30,severe,5,inv_14 inv_04 inv_01 inv_02 inv_11
+California,2022-10-30,combined,5,inv_14 inv_04 inv_08 inv_11 inv_09
+California,2022-11-06,severe,5,inv_14 inv_04 inv_01 inv_02 inv_07
+California,2022-11-06,combined,5,inv_14 inv_04 inv_01 inv_02 inv_07
+California,2022-11-13,severe,0,
+California,2022-11-13,combined,3,inv_17 inv_20 inv_09
+California,2022-11-20,severe,0,
+California,2022-11-20,combined,2,inv_15 inv_20
+California,2022-11-27,severe,0,
+California,2022-11-27,combined,1,inv_15
+California,2022-12-04,severe,3,inv_03 inv_22 inv_19
+California,2022-12-04,combined,5,inv_15 inv_08 inv_20 inv_03 inv_17
+California,2022-12-11,severe,0,
+California,2022-12-11,combined,5,inv_14 inv_15 inv_03 inv_20 inv_22
+California,2022-12-18,severe,0,
+California,2022-12-18,combined,3,inv_09 inv_17 inv_16
+California,2022-12-25,severe,0,
+California,2022-12-25,combined,3,inv_15 inv_20 inv_03
+Maui,2021-01-10,severe,0,
+Maui,2021-01-10,combined,0,
+Maui,2021-01-17,severe,0,
+Maui,2021-01-17,combined,0,
+Maui,2021-01-24,severe,1,inv_01
+Maui,2021-01-24,combined,1,inv_01
+Maui,2021-01-31,severe,0,
+Maui,2021-01-31,combined,0,
+Maui,2021-02-07,severe,0,
+Maui,2021-02-07,combined,1,inv_04
+Maui,2021-02-14,severe,0,
+Maui,2021-02-14,combined,1,inv_04
+Maui,2021-02-21,severe,0,
+Maui,2021-02-21,combined,0,
+Maui,2021-02-28,severe,0,
+Maui,2021-02-28,combined,2,inv_11 inv_04
+Maui,2021-03-07,severe,0,
+Maui,2021-03-07,combined,0,
+Maui,2021-03-14,severe,0,
+Maui,2021-03-14,combined,0,
+Maui,2021-03-21,severe,0,
+Maui,2021-03-21,combined,0,
+Maui,2021-03-28,severe,0,
+Maui,2021-03-28,combined,0,
+Maui,2021-04-04,severe,0,
+Maui,2021-04-04,combined,0,
+Maui,2021-04-11,severe,0,
+Maui,2021-04-11,combined,0,
+Maui,2021-04-18,severe,0,
+Maui,2021-04-18,combined,0,
+Maui,2021-04-25,severe,0,
+Maui,2021-04-25,combined,0,
+Maui,2021-05-02,severe,0,
+Maui,2021-05-02,combined,0,
+Maui,2021-05-09,severe,0,
+Maui,2021-05-09,combined,0,
+Maui,2021-05-16,severe,0,
+Maui,2021-05-16,combined,0,
+Maui,2021-05-23,severe,0,
+Maui,2021-05-23,combined,0,
+Maui,2021-05-30,severe,0,
+Maui,2021-05-30,combined,0,
+Maui,2021-06-06,severe,0,
+Maui,2021-06-06,combined,0,
+Maui,2021-06-13,severe,1,inv_01
+Maui,2021-06-13,combined,1,inv_01
+Maui,2021-06-20,severe,0,
+Maui,2021-06-20,combined,0,
+Maui,2021-06-27,severe,0,
+Maui,2021-06-27,combined,0,
+Maui,2021-07-04,severe,0,
+Maui,2021-07-04,combined,0,
+Maui,2021-07-11,severe,0,
+Maui,2021-07-11,combined,0,
+Maui,2021-07-18,severe,0,
+Maui,2021-07-18,combined,0,
+Maui,2021-07-25,severe,0,
+Maui,2021-07-25,combined,0,
+Maui,2021-08-01,severe,0,
+Maui,2021-08-01,combined,0,
+Maui,2021-08-08,severe,0,
+Maui,2021-08-08,combined,0,
+Maui,2021-08-15,severe,0,
+Maui,2021-08-15,combined,0,
+Maui,2021-08-22,severe,0,
+Maui,2021-08-22,combined,0,
+Maui,2021-08-29,severe,0,
+Maui,2021-08-29,combined,0,
+Maui,2021-09-05,severe,0,
+Maui,2021-09-05,combined,0,
+Maui,2021-09-12,severe,0,
+Maui,2021-09-12,combined,0,
+Maui,2021-09-19,severe,0,
+Maui,2021-09-19,combined,0,
+Maui,2021-09-26,severe,0,
+Maui,2021-09-26,combined,0,
+Maui,2021-10-03,severe,0,
+Maui,2021-10-03,combined,0,
+Maui,2021-10-10,severe,0,
+Maui,2021-10-10,combined,0,
+Maui,2021-10-17,severe,0,
+Maui,2021-10-17,combined,0,
+Maui,2021-10-24,severe,0,
+Maui,2021-10-24,combined,0,
+Maui,2021-10-31,severe,0,
+Maui,2021-10-31,combined,0,
+Maui,2021-11-07,severe,0,
+Maui,2021-11-07,combined,0,
+Maui,2021-11-14,severe,0,
+Maui,2021-11-14,combined,0,
+Maui,2021-11-21,severe,0,
+Maui,2021-11-21,combined,0,
+Maui,2021-11-28,severe,0,
+Maui,2021-11-28,combined,0,
+Maui,2021-12-05,severe,0,
+Maui,2021-12-05,combined,0,
+Maui,2021-12-12,severe,0,
+Maui,2021-12-12,combined,0,
+Maui,2021-12-19,severe,0,
+Maui,2021-12-19,combined,0,
+Maui,2021-12-26,severe,0,
+Maui,2021-12-26,combined,0,

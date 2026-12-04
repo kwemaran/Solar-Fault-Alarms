@@ -8,14 +8,14 @@ from src.field_years import read_channel
 from src.pilot import audit
 
 
-def maui():
+def maui(start="2020-01", end_date="2020-02"):
     """Sum complete quarter hours of three consecutive five-minute energy samples."""
     channels = {}
     for number in range(1,12):
         path = Path(f"data/hawaii/2105_inv{number:02d}_data.csv")
         energy = pd.read_csv(path, usecols=lambda c: c=="measured_on" or "_(kwh)_" in c,
                              index_col="measured_on", parse_dates=True).sort_index().iloc[:,0]
-        energy = energy.loc["2020-01":"2020-02"]
+        energy = energy.loc[start:end_date]
         assert energy.index.is_unique
         valid = energy.where(energy.index.to_series().diff().eq(pd.Timedelta(minutes=5)) & energy.ge(0))
         # Restrict to bins having three end-of-slot stamps at :04/:09/:14 or :05/:10/:15.

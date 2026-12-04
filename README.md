@@ -155,3 +155,18 @@ Read `coverage.csv` first. Check units, reporting gaps and the suitability of pe
 Maui adds a roof-mounted site with varied tilt and azimuth. Its eleven inverter files label output in kWh. Treating samples as five-minute interval energy produces a site sum far above the metadata's 110 kW DC rating. Only relative patterns are reportable until the operator confirms channel scaling and aggregation. Ten devices supplied usable February readings. The case counts are review workload; we have no matched work orders for either replay.
 
 [California audit and plot](results/pilot/california) · [Maui audit and plot](results/pilot/maui) · [Download and reproduce](data/README.md)
+
+## Do persistent-loss warnings earn a place in a five-case weekly queue?
+
+We compared severe-only and combined rules with identical matched peers and a five-device weekly budget. A new hit requires a warning during the synthetic loss and a weekly top-five place, with neither an original warning in the window nor an original place for that inverter. The same windows were tested at 5%, 10%, and 15% reductions, lasting two hours, six hours or three monitoring days.
+
+| Test | Paired injection scenarios | New hits, severe only | New hits, combined | Original weekly places filled, severe → combined |
+|---|---:|---:|---:|---:|
+| California 2022 | 438 | 2 | 59 | 172 → 224 |
+| Maui 2021 | 171 | 0 | 3 | 2 → 6 |
+
+Across 51 complete California weeks, the combined rule displaced 19 device-week entries from the original severe-only queues. The implicit cost of stronger sensitivity is important: a five-place cap controls queue length but does not guarantee that valuable cases stay visible. The median first detector warning among incremental hits was two hours at both sites; operators reviewing weekly could see it later.
+
+The lower-tail cutoff was zero for six of 24 calibrated California devices and one of three calibrated Maui devices, making mild-loss warnings impossible for those devices. Historical outages or zero telemetry can contaminate the calibration period. Maui had only one feasible three-day window at the three severities. Treat the rule as experimental. Validate displaced cases against service records before deploying it. A next comparison is to reserve queue places for severe cases and independently screen calibration history for known outages.
+
+[Protocol and definitions](docs/persistent-loss.md) · [Results by severity](results/persistent/summary.csv) · [Paired trial evidence](results/persistent/paired-trials.csv) · [Original weekly queues](results/persistent/original-queues.csv) · [Operator walkthrough draft](docs/operator-walkthrough.md)
