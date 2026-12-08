@@ -1,0 +1,17 @@
+method,label,threshold,eligible_windows,flagged_windows,runs,first_confirmation
+severe,normal,0.700000,472,0,0,
+severe,A5 shading,0.700000,6,0,0,
+severe,other label 6,0.700000,1,1,1,2025-07-10 13:15:00
+severe,other label 7,0.700000,4,0,0,
+severe,other label 8,0.700000,1,0,0,
+severe,other label 9,0.700000,0,0,0,
+severe,mixed or unknown,0.700000,53,1,1,2025-07-10 13:30:00
+severe,all,0.700000,537,2,1,2025-07-10 13:15:00
+persistent,normal,0.960000,354,0,0,
+persistent,A5 shading,0.960000,1,1,1,2025-07-15 16:00:00
+persistent,other label 6,0.960000,0,0,0,
+persistent,other label 7,0.960000,0,0,0,
+persistent,other label 8,0.960000,0,0,0,
+persistent,other label 9,0.960000,0,0,0,
+persistent,mixed or unknown,0.960000,92,38,6,2025-06-29 14:45:00
+persistent,all,0.960000,447,39,6,2025-06-29 14:45:00
