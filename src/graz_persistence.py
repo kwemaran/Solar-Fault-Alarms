@@ -7,7 +7,8 @@ from src.graz import load
 from src.persistent import calibration_limits, flags
 
 
-def run():
+def prepare():
+    """Return the frozen holdout ratios, cutoff and observed bin labels."""
     target = load("test")
     twin = load("train")
     assert twin.anomaly_class.eq(0).all()
@@ -25,6 +26,11 @@ def run():
     calibration = ratio.where(reference.notna(), axis=0)
     limit = calibration_limits(calibration).original_limit
     test = ratio.loc[cutoff:]
+    return test, limit, homogeneous
+
+
+def run():
+    test, limit, homogeneous = prepare()
     output = flags(test, limit)
     # A complete confirmation window has only one label. Mixed windows are separate.
     summary = []
@@ -50,7 +56,7 @@ def run():
     result = pd.DataFrame(summary)
     path = Path("results/graz/persistence.csv")
     result.to_csv(path, index=False, float_format="%.6f")
-    print("calibration windows", calibration.target.rolling(8).mean().count())
+
     print(result.to_string(index=False))
     print("All held-out persistent warnings (including mixed windows):",
           int(test.target.rolling(8).mean().lt(limit.target).sum()))

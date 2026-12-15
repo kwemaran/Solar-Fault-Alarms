@@ -1,0 +1,3 @@
+rule,flagged_bins,reviews,openings_normal,openings_shading,openings_mixed,openings_other,first_shading_bin_confirmation
+rolling,39,6,1,1,0,4,2025-07-15 15:15:00
+rolling_and_latest,17,5,0,1,0,4,2025-07-15 15:15:00
