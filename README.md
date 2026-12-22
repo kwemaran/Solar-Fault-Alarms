@@ -221,3 +221,20 @@ Both rules first opened the July 15 shading case at **15:15**, 86.5 minutes afte
 The latest-reading check removed the July 11 opening, when the target was already at 100.77% of expected power and the latest bin was labeled normal. Both rules still opened four cases during other anomaly labels (6 or 7). Requiring current evidence mostly shortened open warnings. The financial value of those shorter warnings depends on whether the operator reviews each new case or receives repeated notifications. A normal label at opening cannot establish that earlier evidence lacked value. Only one held-out physical intervention was available and there are no dispatch or work-order outcomes.
 
 [Case-by-case results](results/graz/triage-cases.csv) · [Summary](results/graz/triage-summary.csv). Use the [pinned Graz files](data/README.md), then run `python -m src.graz_triage` and `python -m unittest src.test_graz_triage`. The comparison reuses the earlier split, coverage filters and normal calibration bins. Holdout labels are used only for scoring. A bin label describes the observed samples, and mixed or unknown labels are retained. Run-ending timestamps denote the last positive confirmation, not the time a technician closed a ticket.
+
+## Would a dashboard check catch the shading while it was still happening?
+
+The Graz warning opened at 15:15 on July 15, 2025. Its last positive confirmation was at 16:00. Researchers recorded shading through 20:35. We replayed the five previously published latest-reading cases under two display policies: a live flag that expires at the next unflagged quarter-hour, and a queue that retains each case until the first check.
+
+| Time between checks | Daily schedules tried | Live display saw shading before it ended | Queue saw shading before it ended |
+|---|---:|---:|---:|
+| 15 minutes | 1 | 1 | 1 |
+| 1 hour | 4 | 4 | 4 |
+| 2 hours | 8 | 4 | 8 |
+| 4 hours | 16 | 4 | 8 |
+
+Each schedule starts at a different quarter-hour offset and repeats daily inside an assumed 08:15–17:00 shift, including weekends. We count a check exactly at confirmation as visible. Queued cases can carry over to the next day. Across four-hour schedules all five cases eventually reached the queue reviewer, but half the schedules first showed the shading the following day. Keeping a case available solves the disappearance problem. It can still reach an operator too late to observe the condition.
+
+The rows reuse one independently labeled physical intervention and the frozen Graz detector. Counts describe alternative clock schedules, not independent faults or estimated probabilities. Other queued cases contribute to review volume and have no verified maintenance outcome. The simulation assumes immediate review at each check and provides no measurement of technician availability, actual dispatch or recovered energy.
+
+Run `python -m src.graz_review_schedule` and `python -m unittest src.test_graz_review_schedule` from the repository root. The experiment reads only the tracked episode summaries. [All schedules and delays](results/graz/review-schedules.csv) · [Input cases](results/graz/triage-cases.csv) · [Physical intervention record](results/graz/physical-intervals.csv)
