@@ -1,0 +1,3 @@
+method,calibration_bins,eligible,all_normal_windows,normal_flagged,normal_openings,total_openings,full_shading_windows,shading_flags,first_full_shading,delay_minutes
+same_plant_strings,175,528,472,0,0,4,6,6,2025-07-15 14:45:00,56.50000
+whole_plant_twin,175,528,472,0,0,2,6,0,,

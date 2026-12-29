@@ -1,0 +1,7 @@
+method,opened,last_flag,bins,channels_at_open,latest_label,all_three_normal
+same_plant_strings,2025-06-29 14:45:00,2025-06-29 15:30:00,4,S2 S3,7.00000,False
+same_plant_strings,2025-07-09 11:45:00,2025-07-09 11:45:00,1,S3,,False
+same_plant_strings,2025-07-11 09:15:00,2025-07-11 09:45:00,3,S1 S3,7.00000,False
+same_plant_strings,2025-07-15 14:30:00,2025-07-15 16:00:00,7,S4,2.00000,False
+whole_plant_twin,2025-07-09 11:45:00,2025-07-09 11:45:00,1,plant,,False
+whole_plant_twin,2025-07-11 09:15:00,2025-07-11 09:45:00,3,plant,7.00000,False

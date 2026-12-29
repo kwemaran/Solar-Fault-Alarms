@@ -1,0 +1,13 @@
+method,confirmed_at,channels_below_for_three,lowest_latest_ratio
+same_plant_strings,2025-07-15 14:45:00,S4,0.79564
+same_plant_strings,2025-07-15 15:00:00,S4,0.78990
+same_plant_strings,2025-07-15 15:15:00,S4,0.78885
+same_plant_strings,2025-07-15 15:30:00,S4,0.78482
+same_plant_strings,2025-07-15 15:45:00,S4,0.78433
+same_plant_strings,2025-07-15 16:00:00,S4,0.78374
+whole_plant_twin,2025-07-15 14:45:00,,0.93595
+whole_plant_twin,2025-07-15 15:00:00,,0.94276
+whole_plant_twin,2025-07-15 15:15:00,,0.93946
+whole_plant_twin,2025-07-15 15:30:00,,0.93832
+whole_plant_twin,2025-07-15 15:45:00,,0.94058
+whole_plant_twin,2025-07-15 16:00:00,,0.93636
